@@ -67,6 +67,50 @@ pipeline {
                 }
             }
         }
+        
+stage('Test Matrix') {
+    parallel {
+        stage('Python 3.10') {
+            agent {
+                docker {
+                    image 'python:3.10'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'pip install -r requirements.txt'
+                sh 'pytest test_app.py -q'
+            }
+        }
+
+        stage('Python 3.11') {
+            agent {
+                docker {
+                    image 'python:3.11'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'pip install -r requirements.txt'
+                sh 'pytest test_app.py -q'
+            }
+        }
+
+        stage('Python 3.12') {
+            agent {
+                docker {
+                    image 'python:3.12'
+                    reuseNode true
+                }
+            }
+            steps {
+                sh 'pip install -r requirements.txt'
+                sh 'pytest test_app.py -q'
+            }
+        }
+    }
+}
+
 
         stage('Deploy') {
             // when {
