@@ -69,9 +69,15 @@ pipeline {
         }
 
         stage('Deploy') {
-             when {
-                 branch 'main'
-             }    
+            // when {
+              //   branch 'main'
+             //} 
+               when {
+                   anyOf {
+                       branch 'main'
+                       changeRequest()
+                    }
+               }
             steps {
                 // Demander une validation manuelle avant le déploiement
                 input message: 'Déployer en production ?', ok: 'Déployer'
